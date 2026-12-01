@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platinum Enterprises — Luxury 3D Flip Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --gold-bright: #fff2b2;
+      --gold-primary: #e5b95c;
+      --gold-rich: #c79a3b;
+      --gold-dark: #825e1a;
+      --gold-bevel-light: #ffd978;
+      --gold-bevel-dark: #6e4f13;
+      --obsidian-950: #070709;
+      --obsidian-900: #0d0e12;
+      --obsidian-800: #14161c;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at 50% 20%, #151821 0%, #0a0b0e 45%, #040406 100%);
+      color: #e5e7eb;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+    }
+
+    /* 3D Stage & Interactive Perspective */
+    .perspective-stage {
+      perspective: 1600px;
+    }
+
+    .card-preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card-flipped {
+      transform: rotateY(180deg) !important;
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* 3.5" x 2" Luxury Card Ratio with Subtle Texture */
+    .luxury-card {
+      width: 100%;
+      max-width: 660px;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      background: #08090b;
+      background-image: 
+        radial-gradient(ellipse 90% 80% at 50% 50%, rgba(26, 29, 36, 0.45) 0%, rgba(5, 6, 8, 0.95) 100%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.007) 0px, rgba(255, 255, 255, 0.007) 2px, transparent 2px, transparent 4px);
+      box-shadow: 
+        0 40px 80px -20px rgba(0, 0, 0, 0.95),
+        0 0 50px rgba(212, 175, 55, 0.06),
+        inset 0 0 0 1px rgba(255, 215, 120, 0.12);
+    }
+
+    /* Metallic Gold Gradients for Typography */
+    .gold-metallic-text {
+      background: linear-gradient(135deg, #fcedba 0%, #e0b457 32%, #aa7c22 60%, #ffd97a 82%, #d6a13d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.25));
+    }
+
+    /* Subtle Gold Hairline Glow */
+    .gold-hairline-glow {
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent 0%, rgba(229, 185, 92, 0.1) 15%, #ffd777 50%, rgba(229, 185, 92, 0.1) 85%, transparent 100%);
+      box-shadow: 0 0 14px rgba(255, 215, 120, 0.8), 0 0 3px #fff;
+    }
+
+    /* Top-Left Diagonal Luxury Beveled Gold Bars */
+    .corner-decor-tl {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 44%;
+      height: 75%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Bottom-Right Diagonal Luxury Beveled Gold Bars */
+    .corner-decor-br {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 44%;
+      height: 75%;
+      transform: rotate(180deg);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Interactive Holographic Light Sheen */
+    .light-glare {
+      position: absolute;
+      inset: -50%;
+      background: radial-gradient(circle 320px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 235, 170, 0.18), transparent 75%);
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+      z-index: 20;
+    }
+
+    /* Golden Framed QR Code Container */
+    .qr-gold-frame {
+      background: linear-gradient(145deg, #ffd978 0%, #c79a3b 40%, #7d5914 80%, #fcedba 100%);
+      padding: 3.5px;
+      border-radius: 12px;
+      box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.8),
+        0 0 25px rgba(229, 185, 92, 0.35);
+      position: relative;
+    }
+
+    .qr-inner-core {
+      background: #08090b;
+      padding: 7px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Ambient Gold Corner Flare */
+    .ambient-gold-flare-tl {
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(229, 185, 92, 0.28) 0%, transparent 70%);
+      filter: blur(14px);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .ambient-gold-flare-br {
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(229, 185, 92, 0.28) 0%, transparent 70%);
+      filter: blur(14px);
+      pointer-events: none;
+      z-index: 3;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between items-center px-4 py-6 sm:py-8 select-none">
+
+  <!-- Header Branding Bar -->
+  <header class="w-full max-w-4xl flex items-center justify-between py-2 border-b border-white/5 mb-4">
+    <div class="flex items-center gap-3">
+
+      <div>
+        <h1 class="text-xs sm:text-sm font-bold tracking-[0.25em] text-neutral-200 uppercase">Platinum Enterprises</h1>
+      </div>
+    </div>
+
+    <!-- Quick Status Badge -->
+    <div class="flex items-center gap-2 text-[10px] sm:text-xs">
+      <button id="cardSideIndicator" class="px-3 py-1 rounded-full bg-neutral-900 border border-[#c79a3b]/40 text-[#fcedba] font-medium tracking-wider flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#ffd978] animate-ping"></span>
+        <span id="sideText">FRONT VIEW</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3D Card Interactive Stage -->
+  <main class="w-full max-w-4xl flex flex-col items-center justify-center my-auto py-2 sm:py-6">
+
+    <!-- 3D Card Container with Hover / Tilt Listeners -->
+    <div class="perspective-stage w-full max-w-[680px] flex justify-center py-4 cursor-pointer" id="stageContainer" title="Click empty areas or flip button to inspect opposite side">
+      <div id="cardObject" class="card-preserve-3d relative w-full aspect-[16/9]">
+
+        <!-- ==============================================
+             FRONT SIDE (Matching luxury brand face)
+             ============================================== -->
+        <div class="luxury-card absolute inset-0 backface-hidden flex flex-col items-center justify-center text-center p-6 sm:p-10 border border-white/5">
+          <!-- Light Sheen Glare -->
+          <div class="light-glare"></div>
+
+          <!-- Ambient Flares behind diagonal accents -->
+          <div class="ambient-gold-flare-tl"></div>
+          <div class="ambient-gold-flare-br"></div>
+
+          <!-- TOP-LEFT LUXURY GEOMETRIC ACCENTS -->
+          <svg class="corner-decor-tl" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldBarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff5cc" />
+                <stop offset="25%" stop-color="#e5b95c" />
+                <stop offset="55%" stop-color="#735114" />
+                <stop offset="85%" stop-color="#ffd978" />
+                <stop offset="100%" stop-color="#a47726" />
+              </linearGradient>
+              <linearGradient id="goldHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+                <stop offset="50%" stop-color="#e5b95c" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#4a340c" stop-opacity="0.8"/>
+              </linearGradient>
+            </defs>
+            <polygon points="-20,110 110,-20 128,-20 -20,128" fill="#08080a" opacity="0.9" filter="drop-shadow(3px 4px 6px rgba(0,0,0,0.9))"/>
+            <polygon points="-10,85 85,-10 93,-10 -10,93" fill="url(#goldBarGrad)" />
+            <polygon points="-20,145 145,-20 175,-20 -20,175" fill="url(#goldBarGrad)" filter="drop-shadow(4px 4px 10px rgba(0,0,0,0.85))" />
+            <line x1="-20" y1="145" x2="145" y2="-20" stroke="url(#goldHighlight)" stroke-width="2.5" />
+          </svg>
+
+          <!-- BOTTOM-RIGHT LUXURY GEOMETRIC ACCENTS -->
+          <svg class="corner-decor-br" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="-20,110 110,-20 128,-20 -20,128" fill="#08080a" opacity="0.9" filter="drop-shadow(3px 4px 6px rgba(0,0,0,0.9))"/>
+            <polygon points="-10,85 85,-10 93,-10 -10,93" fill="url(#goldBarGrad)" />
+            <polygon points="-20,145 145,-20 175,-20 -20,175" fill="url(#goldBarGrad)" filter="drop-shadow(4px 4px 10px rgba(0,0,0,0.85))" />
+            <line x1="-20" y1="145" x2="145" y2="-20" stroke="url(#goldHighlight)" stroke-width="2.5" />
+          </svg>
+
+          <!-- CENTER BRANDING STACK -->
+          <div class="relative z-10 flex flex-col items-center justify-center w-full px-8">
+            <h2 class="font-brand text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] uppercase gold-metallic-text leading-none select-none">
+              PLATINUM
+            </h2>
+            <div class="text-[10px] sm:text-[13px] md:text-[15px] font-semibold text-[#f7e4b5] tracking-[0.55em] uppercase sm:pl-2 mt-1 sm:mt-1.5 opacity-90">
+              ENTERPRISES
+            </div>
+            <div class="w-full max-w-[420px] gold-hairline-glow my-3.5 sm:my-5"></div>
+            <h3 class="text-sm sm:text-base md:text-lg font-semibold tracking-[0.28em] text-white/95 uppercase drop-shadow-md">
+              USMAN YOUSUF RAO
+            </h3>
+          </div>
+
+        </div>
+
+        <!-- ==============================================
+             BACK SIDE: EXACT DIGITAL LAYOUT FROM REFERENCE
+             ============================================== -->
+        <div class="luxury-card absolute inset-0 backface-hidden rotate-y-180 flex items-center p-3 sm:p-5 md:p-7 border border-white/5">
+          <!-- Light Sheen Glare -->
+          <div class="light-glare"></div>
+
+          <!-- Ambient Flares behind diagonal accents -->
+          <div class="ambient-gold-flare-tl"></div>
+          <div class="ambient-gold-flare-br"></div>
+
+          <!-- Diagonal Top-Left Gold Bars -->
+          <svg class="corner-decor-tl" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="-20,110 110,-20 128,-20 -20,128" fill="#08080a" opacity="0.9" filter="drop-shadow(3px 4px 6px rgba(0,0,0,0.9))"/>
+            <polygon points="-10,85 85,-10 93,-10 -10,93" fill="url(#goldBarGrad)" />
+            <polygon points="-20,145 145,-20 175,-20 -20,175" fill="url(#goldBarGrad)" filter="drop-shadow(4px 4px 10px rgba(0,0,0,0.85))" />
+            <line x1="-20" y1="145" x2="145" y2="-20" stroke="url(#goldHighlight)" stroke-width="2.5" />
+          </svg>
+
+          <!-- Diagonal Bottom-Right Gold Bars -->
+          <svg class="corner-decor-br" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="-20,110 110,-20 128,-20 -20,128" fill="#08080a" opacity="0.9" filter="drop-shadow(3px 4px 6px rgba(0,0,0,0.9))"/>
+            <polygon points="-10,85 85,-10 93,-10 -10,93" fill="url(#goldBarGrad)" />
+            <polygon points="-20,145 145,-20 175,-20 -20,175" fill="url(#goldBarGrad)" filter="drop-shadow(4px 4px 10px rgba(0,0,0,0.85))" />
+            <line x1="-20" y1="145" x2="145" y2="-20" stroke="url(#goldHighlight)" stroke-width="2.5" />
+          </svg>
+
+          <!-- MAIN 2-COLUMN SPLIT CONTAINER -->
+          <div class="relative z-10 w-full h-full flex items-center justify-between">
+            
+            <!-- LEFT HALF: BRAND IDENTITY -->
+            <div class="w-[48%] flex flex-col items-center justify-center text-center pl-2 sm:pl-4">
+              <h2 class="font-brand text-xl sm:text-2xl md:text-3xl tracking-[0.05em] uppercase gold-metallic-text leading-none select-none">
+                PLATINUM
+              </h2>
+              <div class="text-[8px] sm:text-[10px] md:text-[11px] font-semibold text-[#f7e4b5] tracking-[0.45em] uppercase mt-1 opacity-90">
+                ENTERPRISES
+              </div>
+
+              <!-- Thin Gold Line -->
+              <div class="w-full max-w-[200px] sm:max-w-[240px] gold-hairline-glow my-2 sm:my-3"></div>
+
+              <h3 class="text-[11px] sm:text-sm md:text-base font-semibold tracking-[0.2em] text-white/95 uppercase drop-shadow">
+                USMAN YOUSUF RAO
+              </h3>
+            </div>
+
+            <!-- CENTER VERTICAL GOLD DIVIDER -->
+            <div class="h-[78%] w-[1.5px] bg-gradient-to-b from-transparent via-[#ffd978] to-transparent shadow-[0_0_8px_rgba(255,215,120,0.4)] opacity-80"></div>
+
+            <!-- RIGHT HALF: INTERACTIVE DIGITAL CONTACT CHANNELS -->
+            <div class="w-[49%] flex flex-col justify-center gap-1.5 sm:gap-2.5 pl-3 sm:pl-5 pr-2">
+              
+              <!-- 1. UAE Mobile -->
+              <a href="tel:+971501234567" onclick="event.stopPropagation()" class="group flex items-center gap-2.5 sm:gap-3 text-left transition hover:translate-x-1" title="Call UAE Number">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
+                    <i class="fa-solid fa-phone text-[9px] sm:text-xs"></i>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">UAE MOBILE NO.</div>
+                  <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide font-mono transition-colors">+971 50 123 4567</div>
+                </div>
+              </a>
+
+              <!-- 2. Pakistan Mobile -->
+              <a href="tel:+923001234567" onclick="event.stopPropagation()" class="group flex items-center gap-2.5 sm:gap-3 text-left transition hover:translate-x-1" title="Call Pakistan Number">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
+                    <i class="fa-solid fa-phone text-[9px] sm:text-xs"></i>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">PAKISTAN MOBILE NO.</div>
+                  <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide font-mono transition-colors">+92 300 123 4567</div>
+                </div>
+              </a>
+
+              <!-- 3. Email -->
+              <a href="mailto:usman.rao@gmail.com" onclick="event.stopPropagation()" class="group flex items-center gap-2.5 sm:gap-3 text-left transition hover:translate-x-1" title="Send Email">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
+                    <i class="fa-solid fa-envelope text-[9px] sm:text-xs"></i>
+                  </div>
+                </div>
+                <div class="truncate">
+                  <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">EMAIL</div>
+                  <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide truncate transition-colors">usman.rao@gmail.com</div>
+                </div>
+              </a>
+
+              <!-- 4. LinkedIn -->
+              <a href="https://linkedin.com/in/usmanrao" target="_blank" onclick="event.stopPropagation()" class="group flex items-center gap-2.5 sm:gap-3 text-left transition hover:translate-x-1" title="Open LinkedIn Profile">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
+                    <i class="fa-brands fa-linkedin-in text-[9px] sm:text-xs"></i>
+                  </div>
+                </div>
+                <div class="truncate">
+                  <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">LINKEDIN</div>
+                  <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide truncate transition-colors">linkedin.com/in/usmanrao</div>
+                </div>
+              </a>
+
+              <!-- 5. WhatsApp -->
+              <a href="https://wa.me/923001234567" target="_blank" onclick="event.stopPropagation()" class="group flex items-center gap-2.5 sm:gap-3 text-left transition hover:translate-x-1" title="Chat on WhatsApp">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
+                    <i class="fa-brands fa-whatsapp text-[10px] sm:text-xs"></i>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">WHATSAPP</div>
+                  <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide font-mono transition-colors">+92 300 123 4567</div>
+                </div>
+              </a>
+
+              <!-- 6. WeChat (Tap to Copy) -->
+              <div onclick="event.stopPropagation(); copyToClipboard('usmanrao', this)" class="group flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer transition hover:translate-x-1" title="Tap to Copy WeChat ID">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
+                    <i class="fa-brands fa-weixin text-[10px] sm:text-xs"></i>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div>
+                    <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">WECHAT</div>
+                    <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide transition-colors">usmanrao</div>
+                  </div>
+                  <span class="text-[8px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-400 group-hover:text-[#ffd978] uppercase font-mono">copy</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+  
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Controls Row -->
+    <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+      <button id="btnFlipCard" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ffd978] via-[#c79a3b] to-[#a47726] text-neutral-950 font-bold text-xs tracking-wider uppercase shadow-lg shadow-amber-950/40 hover:brightness-110 active:scale-95 transition flex items-center gap-2">
+        <i class="fa-solid fa-arrows-rotate"></i>
+        <span>Flip Card</span>
+      </button>
+
+      <button id="btnDownloadVCard" onclick="downloadVCard()" class="px-4 py-2.5 rounded-xl bg-neutral-900 border border-[#c79a3b]/40 text-[#fcedba] text-xs font-semibold hover:border-[#ffd978] hover:text-white transition flex items-center gap-2">
+        <i class="fa-solid fa-address-book text-[#ffd978]"></i>
+        <span>Save Contact (.vcf)</span>
+      </button>
+
+      <button id="btnResetAngle" class="px-4 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-400 text-xs hover:text-neutral-200 transition">
+        Reset Tilt
+      </button>
+    </div>
+
+  </main>
+
+  <!-- COLLAPSIBLE EXECUTIVE CONTACT SHEET (UAE, PAKISTAN, WHATSAPP, WECHAT, EMAIL, LINKEDIN) -->
+  <div id="contactDrawer" class="hidden w-full max-w-2xl bg-[#0c0e12]/95 backdrop-blur-xl border border-[#c79a3b]/30 rounded-2xl p-5 sm:p-6 shadow-2xl mt-4 mb-2 animate-fade-in">
+    <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#ffd978]"></span>
+        <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">Direct Executive Channels</h4>
+      </div>
+      <button id="btnCloseDrawer" class="text-neutral-400 hover:text-white text-xs">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Contact Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+      
+      <!-- UAE Mobile -->
+      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-[#ffd978]/30 transition">
+        <div class="flex items-center gap-3">
+          <span class="text-base">🇦🇪</span>
+          <div>
+            <div class="text-[9px] uppercase tracking-wider text-neutral-400">UAE Mobile</div>
+            <div class="text-neutral-100 font-medium font-mono">+971 50 000 0000</div>
+          </div>
+        </div>
+        <button onclick="copyToClipboard('+971500000000', this)" class="text-neutral-400 hover:text-[#ffd978] p-1.5" title="Copy Number">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+
+      <!-- Pakistan Mobile -->
+      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-[#ffd978]/30 transition">
+        <div class="flex items-center gap-3">
+          <span class="text-base">🇵🇰</span>
+          <div>
+            <div class="text-[9px] uppercase tracking-wider text-neutral-400">Pakistan Mobile</div>
+            <div class="text-neutral-100 font-medium font-mono">+92 300 000 0000</div>
+          </div>
+        </div>
+        <button onclick="copyToClipboard('+923000000000', this)" class="text-neutral-400 hover:text-[#ffd978] p-1.5" title="Copy Number">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+
+      <!-- WhatsApp Direct -->
+      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-emerald-500/30 transition">
+        <div class="flex items-center gap-3">
+          <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+          <div>
+            <div class="text-[9px] uppercase tracking-wider text-neutral-400">WhatsApp</div>
+            <div class="text-neutral-100 font-medium font-mono">+92 300 000 0000</div>
+          </div>
+        </div>
+        <a href="https://wa.me/923000000000" target="_blank" class="text-neutral-400 hover:text-emerald-400 p-1.5" title="Open Chat">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <!-- WeChat ID -->
+      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-emerald-400/30 transition">
+        <div class="flex items-center gap-3">
+          <i class="fa-brands fa-weixin text-emerald-300 text-lg"></i>
+          <div>
+            <div class="text-[9px] uppercase tracking-wider text-neutral-400">WeChat ID</div>
+            <div class="text-neutral-100 font-medium">usman_rao</div>
+          </div>
+        </div>
+        <button onclick="copyToClipboard('usman_rao', this)" class="text-neutral-400 hover:text-emerald-300 p-1.5" title="Copy ID">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+
+      <!-- Email Address -->
+      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-[#ffd978]/30 transition sm:col-span-2">
+        <div class="flex items-center gap-3 truncate">
+          <i class="fa-regular fa-envelope text-[#ffd978] text-base"></i>
+          <div class="truncate">
+            <div class="text-[9px] uppercase tracking-wider text-neutral-400">Executive Email</div>
+            <div class="text-neutral-100 font-medium truncate">usman.rao@gmail.com</div>
+          </div>
+        </div>
+        <button onclick="copyToClipboard('usman.rao@gmail.com', this)" class="text-neutral-400 hover:text-[#ffd978] p-1.5" title="Copy Email">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+
+      <!-- LinkedIn Profile -->
+      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-sky-400/30 transition sm:col-span-2">
+        <div class="flex items-center gap-3 truncate">
+          <i class="fa-brands fa-linkedin-in text-sky-400 text-base"></i>
+          <div class="truncate">
+            <div class="text-[9px] uppercase tracking-wider text-neutral-400">LinkedIn Network</div>
+            <div class="text-neutral-100 font-medium truncate">linkedin.com/in/usman-yousuf-rao</div>
+          </div>
+        </div>
+        <a href="https://linkedin.com/in/usman-yousuf-rao" target="_blank" class="text-neutral-400 hover:text-sky-400 p-1.5" title="View Profile">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-6 bg-neutral-900 border border-[#c79a3b] text-[#fcedba] px-4 py-2 rounded-lg text-xs shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    Copied to clipboard
+  </div>
+
+  <!-- Footer Info -->
+
+
+  <script>
+    // State
+    let isFlipped = false;
+    const stageContainer = document.getElementById('stageContainer');
+    const cardObject = document.getElementById('cardObject');
+    const btnFlipCard = document.getElementById('btnFlipCard');
+    const btnResetAngle = document.getElementById('btnResetAngle');
+    const cardSideIndicator = document.getElementById('cardSideIndicator');
+    const sideText = document.getElementById('sideText');
+    const glares = document.querySelectorAll('.light-glare');
+
+    // Flip Toggle Function
+    function toggleCardFlip() {
+      isFlipped = !isFlipped;
+      if (isFlipped) {
+        cardObject.classList.add('card-flipped');
+        sideText.textContent = "DIGITAL CONTACTS VIEW";
+      } else {
+        cardObject.classList.remove('card-flipped');
+        sideText.textContent = "FRONT VIEW";
+      }
+    }
+
+    // 3D Mouse Parallax & Dynamic Light Sheen
+    function handleMouseMove(e) {
+      const rect = stageContainer.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      // Subtle tilt angles (max +/- 12 deg)
+      const rotateX = ((y - centerY) / centerY) * -12;
+      const rotateY = ((x - centerX) / centerX) * 14;
+
+      const pctX = (x / rect.width) * 100;
+      const pctY = (y / rect.height) * 100;
+
+      glares.forEach(glare => {
+        glare.style.setProperty('--mouse-x', `${pctX}%`);
+        glare.style.setProperty('--mouse-y', `${pctY}%`);
+      });
+
+      if (isFlipped) {
+        cardObject.style.transform = `rotateY(${180 + rotateY}deg) rotateX(${rotateX}deg)`;
+      } else {
+        cardObject.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+      }
+    }
+
+    function resetCardTilt() {
+      if (isFlipped) {
+        cardObject.style.transform = `rotateY(180deg)`;
+      } else {
+        cardObject.style.transform = `rotateY(0deg)`;
+      }
+    }
+
+    // Clipboard Copy Helper using document.execCommand
+    function copyToClipboard(text, element) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied WeChat ID: ${text}`);
+      } catch (err) {
+        console.error('Copy failed');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2400);
+    }
+
+    // Download complete executive vCard file
+    function downloadVCard() {
+      const vcardData = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "FN:Usman Yousuf Rao",
+        "ORG:Platinum Enterprises",
+        "TITLE:Executive",
+        "TEL;TYPE=UAE,WORK:+971501234567",
+        "TEL;TYPE=PAKISTAN,CELL:+923001234567",
+        "EMAIL;TYPE=INTERNET:usman.rao@gmail.com",
+        "X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/usmanrao",
+        "X-SOCIALPROFILE;TYPE=wechat:usmanrao",
+        "NOTE:WhatsApp: +92 300 123 4567",
+        "END:VCARD"
+      ].join("\r\n");
+
+      const blob = new Blob([vcardData], { type: "text/vcard;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.setAttribute("download", "Usman_Yousuf_Rao_Platinum_Enterprises.vcf");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Downloading Executive Contact File (.vcf)...");
+    }
+
+    // Event Listeners
+    stageContainer.addEventListener('mousemove', handleMouseMove);
+    stageContainer.addEventListener('mouseleave', resetCardTilt);
+    stageContainer.addEventListener('click', toggleCardFlip);
+    btnFlipCard.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCardFlip();
+    });
+    btnResetAngle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetCardTilt();
+    });
+
+    // Keyboard Spacebar to flip
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleCardFlip();
+      }
+    });
+
+    // Touch device support for swipe flip
+    let touchStartX = 0;
+    stageContainer.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    stageContainer.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].clientX;
+      if (Math.abs(touchEndX - touchStartX) > 40) {
+        toggleCardFlip();
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
