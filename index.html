@@ -1,677 +1,932 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Platinum Enterprises — Luxury 3D Flip Card</title>
+  <title>Platinum Enterprises — Usman Rao</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
     :root {
-      --gold-bright: #fff2b2;
-      --gold-primary: #e5b95c;
-      --gold-rich: #c79a3b;
-      --gold-dark: #825e1a;
-      --gold-bevel-light: #ffd978;
-      --gold-bevel-dark: #6e4f13;
-      --obsidian-950: #070709;
-      --obsidian-900: #0d0e12;
-      --obsidian-800: #14161c;
+      --gold-primary: #d4af37;
+      --gold-warm: #c5a059;
+      --gold-light: #f7e7c4;
+      --obsidian-950: #0a0b0d;
+      --obsidian-900: #101216;
+      --obsidian-800: #171a20;
     }
 
     body {
-      font-family: 'Montserrat', sans-serif;
-      background: radial-gradient(circle at 50% 20%, #151821 0%, #0a0b0e 45%, #040406 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #08090b;
       color: #e5e7eb;
-      overflow-x: hidden;
-      min-height: 100vh;
     }
 
-    .font-brand {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
+    .font-serif-luxury {
+      font-family: 'Cinzel', serif;
     }
 
-    /* 3D Stage & Interactive Perspective */
-    .perspective-stage {
-      perspective: 1600px;
+    /* Metallic Gold Text */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fae5b6 0%, #d4af37 40%, #aa842e 75%, #fcedba 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .card-preserve-3d {
+    /* Card glow & border styling */
+    .luxury-border {
+      border: 1px solid rgba(197, 160, 89, 0.22);
+    }
+    .luxury-border:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+
+    .luxury-shadow {
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(197, 160, 89, 0.05);
+    }
+
+    /* 3D Flip Card Styles - Isolated to Profile Header Card */
+    .profile-perspective {
+      perspective: 1200px;
+    }
+
+    .profile-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      transition: transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1);
       transform-style: preserve-3d;
-      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .card-flipped {
-      transform: rotateY(180deg) !important;
-    }
-
-    .backface-hidden {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-
-    .rotate-y-180 {
+    .profile-flip-inner.flipped {
       transform: rotateY(180deg);
     }
 
-    /* 3.5" x 2" Luxury Card Ratio with Subtle Texture */
-    .luxury-card {
+    .profile-flip-face {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      max-width: 660px;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
-      position: relative;
-      overflow: hidden;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+      border-radius: 1.25rem;
+    }
+
+    .profile-flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
       background: #08090b;
-      background-image: 
-        radial-gradient(ellipse 90% 80% at 50% 50%, rgba(26, 29, 36, 0.45) 0%, rgba(5, 6, 8, 0.95) 100%),
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.007) 0px, rgba(255, 255, 255, 0.007) 2px, transparent 2px, transparent 4px);
-      box-shadow: 
-        0 40px 80px -20px rgba(0, 0, 0, 0.95),
-        0 0 50px rgba(212, 175, 55, 0.06),
-        inset 0 0 0 1px rgba(255, 215, 120, 0.12);
     }
-
-    /* Metallic Gold Gradients for Typography */
-    .gold-metallic-text {
-      background: linear-gradient(135deg, #fcedba 0%, #e0b457 32%, #aa7c22 60%, #ffd97a 82%, #d6a13d 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.25));
+    ::-webkit-scrollbar-thumb {
+      background: #232733;
+      border-radius: 4px;
     }
-
-    /* Subtle Gold Hairline Glow */
-    .gold-hairline-glow {
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent 0%, rgba(229, 185, 92, 0.1) 15%, #ffd777 50%, rgba(229, 185, 92, 0.1) 85%, transparent 100%);
-      box-shadow: 0 0 14px rgba(255, 215, 120, 0.8), 0 0 3px #fff;
-    }
-
-    /* Top-Left Diagonal Luxury Beveled Gold Bars */
-    .corner-decor-tl {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 44%;
-      height: 75%;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    /* Bottom-Right Diagonal Luxury Beveled Gold Bars */
-    .corner-decor-br {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 44%;
-      height: 75%;
-      transform: rotate(180deg);
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    /* Interactive Holographic Light Sheen */
-    .light-glare {
-      position: absolute;
-      inset: -50%;
-      background: radial-gradient(circle 320px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 235, 170, 0.18), transparent 75%);
-      mix-blend-mode: overlay;
-      pointer-events: none;
-      opacity: 0.7;
-      transition: opacity 0.3s ease;
-      z-index: 20;
-    }
-
-    /* Golden Framed QR Code Container */
-    .qr-gold-frame {
-      background: linear-gradient(145deg, #ffd978 0%, #c79a3b 40%, #7d5914 80%, #fcedba 100%);
-      padding: 3.5px;
-      border-radius: 12px;
-      box-shadow: 
-        0 12px 30px rgba(0, 0, 0, 0.8),
-        0 0 25px rgba(229, 185, 92, 0.35);
-      position: relative;
-    }
-
-    .qr-inner-core {
-      background: #08090b;
-      padding: 7px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    /* Ambient Gold Corner Flare */
-    .ambient-gold-flare-tl {
-      position: absolute;
-      top: -30px;
-      left: -30px;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(229, 185, 92, 0.28) 0%, transparent 70%);
-      filter: blur(14px);
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .ambient-gold-flare-br {
-      position: absolute;
-      bottom: -30px;
-      right: -30px;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(229, 185, 92, 0.28) 0%, transparent 70%);
-      filter: blur(14px);
-      pointer-events: none;
-      z-index: 3;
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c5a059;
     }
   </style>
 </head>
-<body class="flex flex-col justify-between items-center px-4 py-6 sm:py-8 select-none">
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#c5a059] selection:text-black">
 
-  <!-- Header Branding Bar -->
-  <header class="w-full max-w-4xl flex items-center justify-between py-2 border-b border-white/5 mb-4">
-    <div class="flex items-center gap-3">
-
-      <div>
-        <h1 class="text-xs sm:text-sm font-bold tracking-[0.25em] text-neutral-200 uppercase">Platinum Enterprises</h1>
+  <!-- TOP APP NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 bg-[#090a0d]/90 backdrop-blur-md border-b border-white/5 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      
+      <!-- Brand Name (PE Monogram Logo Removed) -->
+      <div class="flex items-center">
+        <div>
+          <span class="text-xs sm:text-sm font-bold tracking-[0.25em] text-white uppercase block leading-none font-serif-luxury">PLATINUM</span>
+          <span class="text-[9px] font-semibold tracking-[0.4em] text-[#c5a059] uppercase block mt-0.5">ENTERPRISES</span>
+        </div>
       </div>
-    </div>
 
-    <!-- Quick Status Badge -->
-    <div class="flex items-center gap-2 text-[10px] sm:text-xs">
-      <button id="cardSideIndicator" class="px-3 py-1 rounded-full bg-neutral-900 border border-[#c79a3b]/40 text-[#fcedba] font-medium tracking-wider flex items-center gap-1.5">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#ffd978] animate-ping"></span>
-        <span id="sideText">FRONT VIEW</span>
-      </button>
+      <!-- Segmented View Switcher: Digital Card & Website -->
+      <nav class="flex items-center bg-neutral-900/90 border border-white/10 rounded-full p-1 text-[11px] font-medium text-neutral-400">
+        <button id="tabCardBtn" onclick="switchView('card')" class="px-4 py-1.5 rounded-full transition-all text-white bg-gradient-to-r from-[#c5a059] to-[#997732] shadow-sm font-semibold flex items-center gap-1.5">
+          <i class="fa-regular fa-id-badge"></i>
+          <span>Digital Card</span>
+        </button>
+        <button id="tabWebBtn" onclick="switchView('landing')" class="px-4 py-1.5 rounded-full transition-all hover:text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-globe"></i>
+          <span>Website</span>
+        </button>
+      </nav>
+
+      <!-- Action Quick Bar -->
+      <div class="flex items-center gap-2">
+        <button onclick="openQRModal()" class="w-8 h-8 rounded-full bg-neutral-900 border border-white/10 text-[#c5a059] hover:border-[#c5a059] hover:bg-[#c5a059]/10 transition flex items-center justify-center text-xs" title="Share via QR Code">
+          <i class="fa-solid fa-qrcode"></i>
+        </button>
+        <button onclick="downloadVCard()" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-[#c5a059]/40 text-[#f5dfa8] hover:border-[#c5a059] hover:bg-[#c5a059] hover:text-black transition text-xs font-medium flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-down"></i>
+          <span class="hidden sm:inline">Save Contact</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Main 3D Card Interactive Stage -->
-  <main class="w-full max-w-4xl flex flex-col items-center justify-center my-auto py-2 sm:py-6">
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-6 sm:py-10">
 
-    <!-- 3D Card Container with Hover / Tilt Listeners -->
-    <div class="perspective-stage w-full max-w-[680px] flex justify-center py-4 cursor-pointer" id="stageContainer" title="Click empty areas or flip button to inspect opposite side">
-      <div id="cardObject" class="card-preserve-3d relative w-full aspect-[16/9]">
+    <!-- ==============================================================
+         VIEW 1: DIGITAL BUSINESS CARD (HEADER-ONLY 3D FLIP)
+         ============================================================== -->
+    <section id="cardView" class="w-full flex flex-col items-center justify-center transition-all duration-300">
+      
+      <!-- Central Mobile Container -->
+      <div class="w-full max-w-md bg-[#101216] rounded-3xl border border-white/10 p-4 sm:p-5 luxury-shadow flex flex-col gap-4">
+        
+        <!-- PROFILE HEADER WITH COMPACT 3D FLIP -->
+        <div class="profile-perspective w-full h-[220px]">
+          <div id="profileFlipCard" class="profile-flip-inner cursor-pointer" onclick="toggleHeaderFlip()">
 
-        <!-- ==============================================
-             FRONT SIDE (Matching luxury brand face)
-             ============================================== -->
-        <div class="luxury-card absolute inset-0 backface-hidden flex flex-col items-center justify-center text-center p-6 sm:p-10 border border-white/5">
-          <!-- Light Sheen Glare -->
-          <div class="light-glare"></div>
+            <!-- FRONT FACE: USMAN RAO PROFILE -->
+            <div class="profile-flip-face bg-[#171920] border border-white/10 p-5 text-center flex flex-col justify-between overflow-hidden group select-none shadow-xl">
+              <!-- Subtle Gold Top Edge Glow -->
+              <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#c5a059] to-transparent opacity-80"></div>
 
-          <!-- Ambient Flares behind diagonal accents -->
-          <div class="ambient-gold-flare-tl"></div>
-          <div class="ambient-gold-flare-br"></div>
+              <!-- Flip Button Icon in Top Right -->
+              <button type="button" aria-label="Flip Card" class="absolute top-3 right-3 text-neutral-400 group-hover:text-[#c5a059] text-xs p-1.5 rounded-full hover:bg-white/5 transition" title="Flip Card">
+                <i class="fa-solid fa-arrows-rotate"></i>
+              </button>
 
-          <!-- TOP-LEFT LUXURY GEOMETRIC ACCENTS -->
-          <svg class="corner-decor-tl" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="goldBarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fff5cc" />
-                <stop offset="25%" stop-color="#e5b95c" />
-                <stop offset="55%" stop-color="#735114" />
-                <stop offset="85%" stop-color="#ffd978" />
-                <stop offset="100%" stop-color="#a47726" />
-              </linearGradient>
-              <linearGradient id="goldHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
-                <stop offset="50%" stop-color="#e5b95c" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="#4a340c" stop-opacity="0.8"/>
-              </linearGradient>
-            </defs>
-            <polygon points="-20,110 110,-20 128,-20 -20,128" fill="#08080a" opacity="0.9" filter="drop-shadow(3px 4px 6px rgba(0,0,0,0.9))"/>
-            <polygon points="-10,85 85,-10 93,-10 -10,93" fill="url(#goldBarGrad)" />
-            <polygon points="-20,145 145,-20 175,-20 -20,175" fill="url(#goldBarGrad)" filter="drop-shadow(4px 4px 10px rgba(0,0,0,0.85))" />
-            <line x1="-20" y1="145" x2="145" y2="-20" stroke="url(#goldHighlight)" stroke-width="2.5" />
-          </svg>
+              <!-- Circular Profile Icon Badge -->
+              <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-[#fcedba] via-[#c5a059] to-[#7d5914] p-[1.5px] shadow-xl flex items-center justify-center mt-1">
+                <div class="w-full h-full bg-[#101216] rounded-full flex items-center justify-center">
+                  <i class="fa-regular fa-user text-xl text-[#fcedba]"></i>
+                </div>
+              </div>
 
-          <!-- BOTTOM-RIGHT LUXURY GEOMETRIC ACCENTS -->
-          <svg class="corner-decor-br" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="-20,110 110,-20 128,-20 -20,128" fill="#08080a" opacity="0.9" filter="drop-shadow(3px 4px 6px rgba(0,0,0,0.9))"/>
-            <polygon points="-10,85 85,-10 93,-10 -10,93" fill="url(#goldBarGrad)" />
-            <polygon points="-20,145 145,-20 175,-20 -20,175" fill="url(#goldBarGrad)" filter="drop-shadow(4px 4px 10px rgba(0,0,0,0.85))" />
-            <line x1="-20" y1="145" x2="145" y2="-20" stroke="url(#goldHighlight)" stroke-width="2.5" />
-          </svg>
+              <!-- Name & Designation -->
+              <div>
+                <h1 class="text-xl font-bold tracking-tight text-white mb-0.5">
+                  Usman Rao
+                </h1>
+                <div class="text-xs font-semibold text-[#c5a059] tracking-wider uppercase mb-0.5">
+                  FOUNDER & CEO
+                </div>
+                <div class="text-[11px] font-medium text-neutral-300 tracking-wide">
+                  Platinum Enterprises
+                </div>
+              </div>
 
-          <!-- CENTER BRANDING STACK -->
-          <div class="relative z-10 flex flex-col items-center justify-center w-full px-8">
-            <h2 class="font-brand text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] uppercase gold-metallic-text leading-none select-none">
-              PLATINUM
-            </h2>
-            <div class="text-[10px] sm:text-[13px] md:text-[15px] font-semibold text-[#f7e4b5] tracking-[0.55em] uppercase sm:pl-2 mt-1 sm:mt-1.5 opacity-90">
-              ENTERPRISES
+              <!-- Subtitle / Bio Footer Tags -->
+              <p class="text-[11px] text-neutral-400 font-light leading-relaxed">
+                Entrepreneur <span class="text-[#c5a059] mx-1">·</span> Business Owner <span class="text-[#c5a059] mx-1">·</span> Private Investor
+              </p>
             </div>
-            <div class="w-full max-w-[420px] gold-hairline-glow my-3.5 sm:my-5"></div>
-            <h3 class="text-sm sm:text-base md:text-lg font-semibold tracking-[0.28em] text-white/95 uppercase drop-shadow-md">
-              USMAN YOUSUF RAO
-            </h3>
-          </div>
 
+            <!-- BACK FACE: CLEAN CENTERED PLATINUM ENTERPRISES -->
+            <div class="profile-flip-face profile-flip-back bg-[#12141a] border border-[#c5a059]/40 p-5 text-center flex flex-col justify-center items-center overflow-hidden group select-none shadow-2xl relative">
+              <!-- Subtle Gold Top & Bottom Glow -->
+              <div class="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#c5a059] to-transparent opacity-90"></div>
+              <div class="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#c5a059] to-transparent opacity-60"></div>
+
+              <!-- Subtle Corner Gold Bevel Accents -->
+              <div class="absolute -top-8 -left-8 w-16 h-16 bg-gradient-to-br from-[#fae5b6] via-[#c5a059] to-[#7d5914] rotate-45 opacity-30"></div>
+              <div class="absolute -bottom-8 -right-8 w-16 h-16 bg-gradient-to-br from-[#fae5b6] via-[#c5a059] to-[#7d5914] rotate-45 opacity-30"></div>
+
+              <!-- Flip Button Icon in Top Right -->
+              <button type="button" aria-label="Flip back" class="absolute top-3 right-3 text-neutral-400 group-hover:text-[#c5a059] text-xs p-1.5 rounded-full hover:bg-white/5 transition z-10" title="Flip Back">
+                <i class="fa-solid fa-arrows-rotate"></i>
+              </button>
+
+              <!-- Centered Platinum Enterprises Luxury Identity -->
+              <div class="relative z-10 w-full px-4">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[0.22em] gold-gradient-text uppercase font-serif-luxury leading-tight mb-1">
+                  PLATINUM
+                </h2>
+                <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.48em] text-white/90 uppercase mb-3">
+                  ENTERPRISES
+                </div>
+
+                <!-- Luminous Hairline Gold Divider -->
+                <div class="w-36 mx-auto h-[1.5px] bg-gradient-to-r from-transparent via-[#fcedba] to-transparent shadow-[0_0_10px_#c5a059] mb-3"></div>
+
+                <div class="text-[9px] font-semibold tracking-[0.25em] text-[#c5a059] uppercase">
+                  GLOBAL HOLDINGS & TRADE
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
 
-        <!-- ==============================================
-             BACK SIDE: EXACT DIGITAL LAYOUT FROM REFERENCE
-             ============================================== -->
-        <div class="luxury-card absolute inset-0 backface-hidden rotate-y-180 flex items-center p-3 sm:p-5 md:p-7 border border-white/5">
-          <!-- Light Sheen Glare -->
-          <div class="light-glare"></div>
+        <!-- Stable Action Items List with Chevrons (Does Not Flip) -->
+        <div class="flex flex-col gap-2.5">
 
-          <!-- Ambient Flares behind diagonal accents -->
-          <div class="ambient-gold-flare-tl"></div>
-          <div class="ambient-gold-flare-br"></div>
-
-          <!-- Diagonal Top-Left Gold Bars -->
-          <svg class="corner-decor-tl" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="-20,110 110,-20 128,-20 -20,128" fill="#08080a" opacity="0.9" filter="drop-shadow(3px 4px 6px rgba(0,0,0,0.9))"/>
-            <polygon points="-10,85 85,-10 93,-10 -10,93" fill="url(#goldBarGrad)" />
-            <polygon points="-20,145 145,-20 175,-20 -20,175" fill="url(#goldBarGrad)" filter="drop-shadow(4px 4px 10px rgba(0,0,0,0.85))" />
-            <line x1="-20" y1="145" x2="145" y2="-20" stroke="url(#goldHighlight)" stroke-width="2.5" />
-          </svg>
-
-          <!-- Diagonal Bottom-Right Gold Bars -->
-          <svg class="corner-decor-br" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="-20,110 110,-20 128,-20 -20,128" fill="#08080a" opacity="0.9" filter="drop-shadow(3px 4px 6px rgba(0,0,0,0.9))"/>
-            <polygon points="-10,85 85,-10 93,-10 -10,93" fill="url(#goldBarGrad)" />
-            <polygon points="-20,145 145,-20 175,-20 -20,175" fill="url(#goldBarGrad)" filter="drop-shadow(4px 4px 10px rgba(0,0,0,0.85))" />
-            <line x1="-20" y1="145" x2="145" y2="-20" stroke="url(#goldHighlight)" stroke-width="2.5" />
-          </svg>
-
-          <!-- MAIN 2-COLUMN SPLIT CONTAINER -->
-          <div class="relative z-10 w-full h-full flex items-center justify-between">
-            
-            <!-- LEFT HALF: BRAND IDENTITY -->
-            <div class="w-[48%] flex flex-col items-center justify-center text-center pl-2 sm:pl-4">
-              <h2 class="font-brand text-xl sm:text-2xl md:text-3xl tracking-[0.05em] uppercase gold-metallic-text leading-none select-none">
-                PLATINUM
-              </h2>
-              <div class="text-[8px] sm:text-[10px] md:text-[11px] font-semibold text-[#f7e4b5] tracking-[0.45em] uppercase mt-1 opacity-90">
-                ENTERPRISES
+          <!-- 0. Primary Action: Save Contact -->
+          <button onclick="downloadVCard()" class="group w-full flex items-center justify-between p-3.5 rounded-xl bg-gradient-to-r from-[#c5a059]/15 to-[#c5a059]/5 hover:from-[#c5a059]/25 hover:to-[#c5a059]/10 border border-[#c5a059]/50 transition-all text-left">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-[#c5a059] text-neutral-950 flex items-center justify-center text-sm shadow">
+                <i class="fa-solid fa-address-card"></i>
               </div>
-
-              <!-- Thin Gold Line -->
-              <div class="w-full max-w-[200px] sm:max-w-[240px] gold-hairline-glow my-2 sm:my-3"></div>
-
-              <h3 class="text-[11px] sm:text-sm md:text-base font-semibold tracking-[0.2em] text-white/95 uppercase drop-shadow">
-                USMAN YOUSUF RAO
-              </h3>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-white group-hover:text-[#fcedba] transition-colors">Save Contact</div>
+                <div class="text-[10px] text-neutral-400">Download complete executive vCard file</div>
+              </div>
             </div>
+            <i class="fa-solid fa-chevron-right text-xs text-[#c5a059] group-hover:translate-x-1 transition-transform"></i>
+          </button>
 
-            <!-- CENTER VERTICAL GOLD DIVIDER -->
-            <div class="h-[78%] w-[1.5px] bg-gradient-to-b from-transparent via-[#ffd978] to-transparent shadow-[0_0_8px_rgba(255,215,120,0.4)] opacity-80"></div>
-
-            <!-- RIGHT HALF: INTERACTIVE DIGITAL CONTACT CHANNELS -->
-            <div class="w-[49%] flex flex-col justify-center gap-1.5 sm:gap-2.5 pl-3 sm:pl-5 pr-2">
-              
-              <!-- 1. UAE Mobile -->
-              <a href="tel:+971501234567" onclick="event.stopPropagation()" class="group flex items-center gap-2.5 sm:gap-3 text-left transition hover:translate-x-1" title="Call UAE Number">
-                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
-                    <i class="fa-solid fa-phone text-[9px] sm:text-xs"></i>
+              <!-- 1. Pakistan Mobile -->
+              <a href="tel:+923001234567" class="group flex items-center justify-between p-3.5 rounded-xl bg-[#15171d] hover:bg-[#1a1d24] border border-white/5 hover:border-white/15 transition-all text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#1e222b] text-[#c5a059] flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-phone"></i>
                   </div>
-                </div>
-                <div>
-                  <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">UAE MOBILE NO.</div>
-                  <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide font-mono transition-colors">+971 50 123 4567</div>
-                </div>
-              </a>
-
-              <!-- 2. Pakistan Mobile -->
-              <a href="tel:+923001234567" onclick="event.stopPropagation()" class="group flex items-center gap-2.5 sm:gap-3 text-left transition hover:translate-x-1" title="Call Pakistan Number">
-                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
-                    <i class="fa-solid fa-phone text-[9px] sm:text-xs"></i>
-                  </div>
-                </div>
-                <div>
-                  <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">PAKISTAN MOBILE NO.</div>
-                  <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide font-mono transition-colors">+92 300 123 4567</div>
-                </div>
-              </a>
-
-              <!-- 3. Email -->
-              <a href="mailto:usman.rao@gmail.com" onclick="event.stopPropagation()" class="group flex items-center gap-2.5 sm:gap-3 text-left transition hover:translate-x-1" title="Send Email">
-                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
-                    <i class="fa-solid fa-envelope text-[9px] sm:text-xs"></i>
-                  </div>
-                </div>
-                <div class="truncate">
-                  <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">EMAIL</div>
-                  <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide truncate transition-colors">usman.rao@gmail.com</div>
-                </div>
-              </a>
-
-              <!-- 4. LinkedIn -->
-              <a href="https://linkedin.com/in/usmanrao" target="_blank" onclick="event.stopPropagation()" class="group flex items-center gap-2.5 sm:gap-3 text-left transition hover:translate-x-1" title="Open LinkedIn Profile">
-                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
-                    <i class="fa-brands fa-linkedin-in text-[9px] sm:text-xs"></i>
-                  </div>
-                </div>
-                <div class="truncate">
-                  <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">LINKEDIN</div>
-                  <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide truncate transition-colors">linkedin.com/in/usmanrao</div>
-                </div>
-              </a>
-
-              <!-- 5. WhatsApp -->
-              <a href="https://wa.me/923001234567" target="_blank" onclick="event.stopPropagation()" class="group flex items-center gap-2.5 sm:gap-3 text-left transition hover:translate-x-1" title="Chat on WhatsApp">
-                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
-                    <i class="fa-brands fa-whatsapp text-[10px] sm:text-xs"></i>
-                  </div>
-                </div>
-                <div>
-                  <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">WHATSAPP</div>
-                  <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide font-mono transition-colors">+92 300 123 4567</div>
-                </div>
-              </a>
-
-              <!-- 6. WeChat (Tap to Copy) -->
-              <div onclick="event.stopPropagation(); copyToClipboard('usmanrao', this)" class="group flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer transition hover:translate-x-1" title="Tap to Copy WeChat ID">
-                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#997023] via-[#ffd978] to-[#e0b457] p-[1px] flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                  <div class="w-full h-full bg-[#121318] group-hover:bg-[#1a1c24] rounded-full flex items-center justify-center text-[#ffd978]">
-                    <i class="fa-brands fa-weixin text-[10px] sm:text-xs"></i>
-                  </div>
-                </div>
-                <div class="flex items-center gap-2">
                   <div>
-                    <div class="text-[7.5px] sm:text-[8.5px] tracking-wider text-neutral-400 uppercase font-light">WECHAT</div>
-                    <div class="text-[10px] sm:text-xs md:text-[13px] font-semibold text-neutral-200 group-hover:text-amber-200 tracking-wide transition-colors">usmanrao</div>
+                    <div class="text-xs sm:text-sm font-semibold text-neutral-200 group-hover:text-white">Pakistan Mobile</div>
+                    <div class="text-[11px] text-neutral-400 font-mono">+92 300 123 4567</div>
                   </div>
-                  <span class="text-[8px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-400 group-hover:text-[#ffd978] uppercase font-mono">copy</span>
                 </div>
+                <i class="fa-solid fa-chevron-right text-xs text-neutral-500 group-hover:text-white group-hover:translate-x-1 transition-all"></i>
+              </a>
+
+              <!-- 2. UAE Mobile -->
+              <a href="tel:+971501234567" class="group flex items-center justify-between p-3.5 rounded-xl bg-[#15171d] hover:bg-[#1a1d24] border border-white/5 hover:border-white/15 transition-all text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#1e222b] text-[#c5a059] flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-semibold text-neutral-200 group-hover:text-white">UAE Mobile</div>
+                    <div class="text-[11px] text-neutral-400 font-mono">+971 50 123 4567</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-neutral-500 group-hover:text-white group-hover:translate-x-1 transition-all"></i>
+              </a>
+
+              <!-- 3. WhatsApp Direct -->
+              <a href="https://wa.me/923001234567" target="_blank" class="group flex items-center justify-between p-3.5 rounded-xl bg-[#15171d] hover:bg-[#1a1d24] border border-white/5 hover:border-emerald-500/30 transition-all text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#1e222b] text-emerald-400 flex items-center justify-center text-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-semibold text-neutral-200 group-hover:text-white">WhatsApp</div>
+                    <div class="text-[11px] text-neutral-400 font-mono">+92 300 123 4567</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-neutral-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all"></i>
+              </a>
+
+              <!-- 4. WeChat (Instant Copy) -->
+              <div onclick="copyText('usmanrao', 'WeChat ID')" class="group flex items-center justify-between p-3.5 rounded-xl bg-[#15171d] hover:bg-[#1a1d24] border border-white/5 hover:border-white/15 cursor-pointer transition-all text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#1e222b] text-emerald-400 flex items-center justify-center text-sm">
+                    <i class="fa-brands fa-weixin text-base"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-semibold text-neutral-200 group-hover:text-white">WeChat</div>
+                    <div class="text-[11px] text-neutral-400 flex items-center gap-2">
+                      <span>usmanrao</span>
+                      <span class="text-[9px] px-1.5 py-0.2 rounded bg-neutral-800 text-[#c5a059]">Tap to copy</span>
+                    </div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-copy text-xs text-neutral-500 group-hover:text-white transition-all"></i>
+              </div>
+
+              <!-- 5. LinkedIn Profile -->
+              <a href="https://www.linkedin.com/in/usman-rao-/" target="_blank" class="group flex items-center justify-between p-3.5 rounded-xl bg-[#15171d] hover:bg-[#1a1d24] border border-white/5 hover:border-sky-500/30 transition-all text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#1e222b] text-sky-400 flex items-center justify-center text-sm">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-semibold text-neutral-200 group-hover:text-white">LinkedIn</div>
+                    <div class="text-[11px] text-neutral-400">linkedin.com/in/usmanrao</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-neutral-500 group-hover:text-sky-400 group-hover:translate-x-1 transition-all"></i>
+              </a>
+
+              <!-- 6. Email -->
+              <a href="mailto:usman.rao@gmail.com" class="group flex items-center justify-between p-3.5 rounded-xl bg-[#15171d] hover:bg-[#1a1d24] border border-white/5 hover:border-[#c5a059]/30 transition-all text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#1e222b] text-[#c5a059] flex items-center justify-center text-sm">
+                    <i class="fa-regular fa-envelope"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-semibold text-neutral-200 group-hover:text-white">Email</div>
+                    <div class="text-[11px] text-neutral-400">usman.rao@gmail.com</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-neutral-500 group-hover:text-white group-hover:translate-x-1 transition-all"></i>
+              </a>
+
+              <!-- 7. Company Website -->
+              <button onclick="switchView('landing')" class="group flex items-center justify-between p-3.5 rounded-xl bg-[#15171d] hover:bg-[#1a1d24] border border-white/5 hover:border-white/15 transition-all text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#1e222b] text-indigo-400 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-globe"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-semibold text-neutral-200 group-hover:text-white">Company Website</div>
+                    <div class="text-[11px] text-neutral-400">Explore Platinum Enterprises corporate landing</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-neutral-500 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all"></i>
+              </button>
+
+              <!-- 8. Company Profile -->
+              <div onclick="openCompanyProfileModal()" class="group flex items-center justify-between p-3.5 rounded-xl bg-[#15171d] hover:bg-[#1a1d24] border border-white/5 hover:border-white/15 cursor-pointer transition-all text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#1e222b] text-amber-400 flex items-center justify-center text-sm">
+                    <i class="fa-regular fa-file-lines"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-semibold text-neutral-200 group-hover:text-white">Company Profile</div>
+                    <div class="text-[11px] text-neutral-400">Overview of holdings & ventures deck</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-neutral-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
+              </div>
+
+              <!-- 9. Platinum Fitness -->
+              <div onclick="showInterestDetail('fitness')" class="group flex items-center justify-between p-3.5 rounded-xl bg-[#15171d] hover:bg-[#1a1d24] border border-white/5 hover:border-emerald-500/30 cursor-pointer transition-all text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#1e222b] text-emerald-400 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-dumbbell"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-semibold text-neutral-200 group-hover:text-white">Platinum Fitness</div>
+                    <div class="text-[11px] text-neutral-400">Wellness & high-performance enterprise</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-neutral-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all"></i>
               </div>
 
             </div>
 
+            <div class="text-center pt-2 pb-1 text-[10px] text-neutral-500 uppercase tracking-widest font-mono">
+              Platinum Enterprises • Executive Contact Portal
+            </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         VIEW 2: CORPORATE ONE-PAGE WEBSITE (AS IN IMAGE 1)
+         ============================================================== -->
+    <section id="landingView" class="hidden w-full flex justify-center transition-all duration-300">
+      <div class="w-full max-w-2xl bg-white text-neutral-900 rounded-3xl overflow-hidden shadow-2xl border border-neutral-200">
+        
+        <!-- Dark Executive Header & Hero (Image 1 Top Section) -->
+        <div class="bg-[#101216] text-white p-6 sm:p-10 relative">
+          
+          <!-- Subtle Top Bar -->
+          <div class="flex items-center justify-between border-b border-white/10 pb-5 mb-8">
+            <div class="text-xs font-bold tracking-[0.25em] text-[#c5a059] uppercase font-serif-luxury">
+              PLATINUM ENTERPRISES
+            </div>
+            <div class="flex items-center gap-1.5 cursor-pointer text-neutral-400 hover:text-white">
+              <div class="flex flex-col gap-1 items-end">
+                <span class="w-4 h-[1.5px] bg-[#c5a059]"></span>
+                <span class="w-2.5 h-[1.5px] bg-white"></span>
+              </div>
+            </div>
           </div>
 
-  
+          <!-- Hero Headline -->
+          <div class="max-w-lg">
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white mb-4">
+              Building Businesses.<br>
+              <span class="text-neutral-100">Connecting Opportunities.</span>
+            </h1>
+
+            <p class="text-xs sm:text-sm text-neutral-300 font-normal leading-relaxed mb-6">
+              Entrepreneurship, international business development and long-term strategic partnerships.
+            </p>
+
+            <!-- Pill Tag -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-[10.5px] font-semibold tracking-wider uppercase text-neutral-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#c5a059]"></span>
+              <span>Pakistan · International Partnerships</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Light Modern Content Body (Image 1 Bottom Section) -->
+        <div class="p-6 sm:p-10 bg-[#fafafa]">
+          
+          <!-- Section 1: Business Interests -->
+          <div class="mb-8">
+            <h2 class="text-sm font-bold tracking-tight text-neutral-900 mb-4 flex items-center gap-2">
+              <span>Our business interests</span>
+              <span class="w-8 h-[1px] bg-neutral-300"></span>
+            </h2>
+
+            <!-- 2x2 Grid with Clean Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              
+              <!-- Fitness & Wellness -->
+              <div onclick="showInterestDetail('fitness')" class="group p-4 rounded-xl bg-white border border-neutral-200/80 shadow-sm hover:shadow-md hover:border-[#c5a059] transition cursor-pointer">
+                <div class="w-7 h-7 rounded-lg bg-neutral-100 text-neutral-800 group-hover:bg-[#c5a059]/10 group-hover:text-[#997732] flex items-center justify-center text-sm mb-2.5 transition">
+                  <i class="fa-solid fa-dumbbell"></i>
+                </div>
+                <div class="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#997732] transition">
+                  Fitness & Wellness
+                </div>
+                <div class="text-[11px] text-neutral-500 mt-1 leading-normal">
+                  Gym operations, health hubs, and lifestyle nutrition ventures.
+                </div>
+              </div>
+
+              <!-- Digital Services -->
+              <div onclick="showInterestDetail('digital')" class="group p-4 rounded-xl bg-white border border-neutral-200/80 shadow-sm hover:shadow-md hover:border-[#c5a059] transition cursor-pointer">
+                <div class="w-7 h-7 rounded-lg bg-neutral-100 text-neutral-800 group-hover:bg-[#c5a059]/10 group-hover:text-[#997732] flex items-center justify-center text-sm mb-2.5 transition">
+                  <i class="fa-solid fa-desktop"></i>
+                </div>
+                <div class="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#997732] transition">
+                  Digital Services
+                </div>
+                <div class="text-[11px] text-neutral-500 mt-1 leading-normal">
+                  E-commerce scale, enterprise tech solutions, and business software.
+                </div>
+              </div>
+
+              <!-- International Trade -->
+              <div onclick="showInterestDetail('trade')" class="group p-4 rounded-xl bg-white border border-neutral-200/80 shadow-sm hover:shadow-md hover:border-[#c5a059] transition cursor-pointer">
+                <div class="w-7 h-7 rounded-lg bg-neutral-100 text-neutral-800 group-hover:bg-[#c5a059]/10 group-hover:text-[#997732] flex items-center justify-center text-sm mb-2.5 transition">
+                  <i class="fa-solid fa-earth-americas"></i>
+                </div>
+                <div class="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#997732] transition">
+                  International Trade
+                </div>
+                <div class="text-[11px] text-neutral-500 mt-1 leading-normal">
+                  Cross-border supply corridors connecting UAE, Pakistan, and Asian hubs.
+                </div>
+              </div>
+
+              <!-- Strategic Partnerships -->
+              <div onclick="showInterestDetail('partnerships')" class="group p-4 rounded-xl bg-white border border-neutral-200/80 shadow-sm hover:shadow-md hover:border-[#c5a059] transition cursor-pointer">
+                <div class="w-7 h-7 rounded-lg bg-neutral-100 text-neutral-800 group-hover:bg-[#c5a059]/10 group-hover:text-[#997732] flex items-center justify-center text-sm mb-2.5 transition">
+                  <i class="fa-solid fa-handshake-simple"></i>
+                </div>
+                <div class="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#997732] transition">
+                  Strategic Partnerships
+                </div>
+                <div class="text-[11px] text-neutral-500 mt-1 leading-normal">
+                  Joint ventures, co-investments, and global market expansion.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Section 2: Exploring New Opportunities (Image 1 Excerpt) -->
+          <div class="mb-8 pt-2 border-t border-neutral-200/70">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">
+              Exploring new opportunities
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed font-medium">
+              Energy storage, industrial automation, manufacturing, commercial technologies and distribution.
+            </p>
+          </div>
+
+          <!-- Section 3: Connect with Us Quick Row (Image 1 Bottom Icons) -->
+          <div class="pt-4 border-t border-neutral-200">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-neutral-900">Connect with us</h4>
+                <p class="text-[10px] text-neutral-500">Direct executive communications</p>
+              </div>
+
+              <!-- Icon Bar matching Image 1: Mail, LinkedIn, WhatsApp, Phone, QR -->
+              <div class="flex items-center gap-2 sm:gap-2.5">
+                <a href="mailto:usman.rao@gmail.com" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-[#c5a059] hover:text-white transition flex items-center justify-center text-neutral-700 text-xs" title="Send Email">
+                  <i class="fa-regular fa-envelope"></i>
+                </a>
+                <a href="https://linkedin.com/in/usmanrao" target="_blank" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-[#c5a059] hover:text-white transition flex items-center justify-center text-neutral-700 text-xs" title="LinkedIn">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://wa.me/923001234567" target="_blank" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-emerald-600 hover:text-white transition flex items-center justify-center text-neutral-700 text-xs" title="WhatsApp">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="tel:+971501234567" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-[#c5a059] hover:text-white transition flex items-center justify-center text-neutral-700 text-xs" title="Direct Phone Call">
+                  <i class="fa-solid fa-phone"></i>
+                </a>
+                <button onclick="openQRModal()" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-900 hover:text-white transition flex items-center justify-center text-neutral-700 text-xs" title="QR Code">
+                  <i class="fa-solid fa-qrcode"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
         </div>
 
       </div>
-    </div>
+    </section>
 
-    <!-- Controls Row -->
-    <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
-      <button id="btnFlipCard" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ffd978] via-[#c79a3b] to-[#a47726] text-neutral-950 font-bold text-xs tracking-wider uppercase shadow-lg shadow-amber-950/40 hover:brightness-110 active:scale-95 transition flex items-center gap-2">
-        <i class="fa-solid fa-arrows-rotate"></i>
-        <span>Flip Card</span>
-      </button>
+    <!-- ==============================================================
+         VIEW 3: DUAL PREVIEW / SIDE-BY-SIDE SIMULATION
+         ============================================================== -->
+    <section id="splitView" class="hidden w-full transition-all duration-300">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        
+        <!-- Left: Virtual Mobile Frame Preview (Card) -->
+        <div class="flex flex-col items-center">
+          <div class="text-xs uppercase tracking-widest text-[#c5a059] font-semibold mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-mobile-screen"></i> Mobile vCard Screen
+          </div>
+          <div class="w-full max-w-[360px] bg-[#000] p-3 rounded-[38px] border-4 border-neutral-700 shadow-2xl">
+            <!-- Simulated Notch/Speaker -->
+            <div class="w-24 h-4 bg-neutral-800 rounded-full mx-auto mb-3"></div>
+            <div class="max-h-[580px] overflow-y-auto pr-1">
+              <!-- Replicated Compact Card -->
+              <div class="bg-[#101216] rounded-2xl border border-white/10 p-4 text-center mb-3">
+                <div class="w-12 h-12 mx-auto rounded-full bg-[#c5a059]/20 border border-[#c5a059] flex items-center justify-center mb-2">
+                  <i class="fa-regular fa-user text-lg text-[#fcedba]"></i>
+                </div>
+                <div class="text-base font-bold text-white">Usman Rao</div>
+                <div class="text-[10px] font-semibold text-[#c5a059] uppercase">Founder & CEO</div>
+                <div class="text-[9px] text-neutral-400 mt-1">Platinum Enterprises</div>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <button onclick="downloadVCard()" class="w-full flex items-center justify-between p-2.5 rounded-lg bg-[#c5a059] text-neutral-950 font-bold">
+                  <span>Save Contact</span><i class="fa-solid fa-arrow-down text-xs"></i>
+                </button>
+                <a href="tel:+923001234567" class="flex items-center justify-between p-2.5 rounded-lg bg-[#15171d] text-white border border-white/5">
+                  <span>Pakistan Mobile</span><i class="fa-solid fa-phone text-neutral-400 text-[10px]"></i>
+                </a>
+                <a href="tel:+971501234567" class="flex items-center justify-between p-2.5 rounded-lg bg-[#15171d] text-white border border-white/5">
+                  <span>UAE Mobile</span><i class="fa-solid fa-phone text-neutral-400 text-[10px]"></i>
+                </a>
+                <a href="https://wa.me/923001234567" target="_blank" class="flex items-center justify-between p-2.5 rounded-lg bg-[#15171d] text-emerald-400 border border-white/5">
+                  <span>WhatsApp</span><i class="fa-brands fa-whatsapp text-xs"></i>
+                </a>
+                <a href="mailto:usman.rao@gmail.com" class="flex items-center justify-between p-2.5 rounded-lg bg-[#15171d] text-neutral-200 border border-white/5">
+                  <span>Email</span><i class="fa-regular fa-envelope text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <button id="btnDownloadVCard" onclick="downloadVCard()" class="px-4 py-2.5 rounded-xl bg-neutral-900 border border-[#c79a3b]/40 text-[#fcedba] text-xs font-semibold hover:border-[#ffd978] hover:text-white transition flex items-center gap-2">
-        <i class="fa-solid fa-address-book text-[#ffd978]"></i>
-        <span>Save Contact (.vcf)</span>
-      </button>
+        <!-- Right: Compact Landing Page Preview -->
+        <div class="flex flex-col items-center">
+          <div class="text-xs uppercase tracking-widest text-neutral-400 font-semibold mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-laptop"></i> Corporate Landing Page View
+          </div>
+          <div class="w-full max-w-md bg-white rounded-2xl overflow-hidden shadow-2xl border border-neutral-300 text-neutral-900">
+            <div class="bg-[#101216] text-white p-5">
+              <div class="text-[10px] font-bold text-[#c5a059] tracking-widest uppercase mb-3">PLATINUM ENTERPRISES</div>
+              <h2 class="text-lg font-bold text-white mb-2">Building Businesses.<br>Connecting Opportunities.</h2>
+              <p class="text-[11px] text-neutral-300">Entrepreneurship, international business development and long-term strategic partnerships.</p>
+            </div>
+            <div class="p-5 bg-[#fafafa]">
+              <div class="text-xs font-bold text-neutral-900 mb-3">Our business interests</div>
+              <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+                <div class="p-2.5 bg-white rounded-lg border border-neutral-200">
+                  <i class="fa-solid fa-dumbbell text-neutral-600 mb-1 block"></i>
+                  <span class="font-bold text-[11px]">Fitness & Wellness</span>
+                </div>
+                <div class="p-2.5 bg-white rounded-lg border border-neutral-200">
+                  <i class="fa-solid fa-desktop text-neutral-600 mb-1 block"></i>
+                  <span class="font-bold text-[11px]">Digital Services</span>
+                </div>
+                <div class="p-2.5 bg-white rounded-lg border border-neutral-200">
+                  <i class="fa-solid fa-earth-americas text-neutral-600 mb-1 block"></i>
+                  <span class="font-bold text-[11px]">International Trade</span>
+                </div>
+                <div class="p-2.5 bg-white rounded-lg border border-neutral-200">
+                  <i class="fa-solid fa-handshake-simple text-neutral-600 mb-1 block"></i>
+                  <span class="font-bold text-[11px]">Strategic Partners</span>
+                </div>
+              </div>
+              <button onclick="switchView('landing')" class="w-full py-2 bg-neutral-900 text-white rounded-lg text-xs font-semibold hover:bg-black transition">
+                Open Full Landing Experience
+              </button>
+            </div>
+          </div>
+        </div>
 
-      <button id="btnResetAngle" class="px-4 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-400 text-xs hover:text-neutral-200 transition">
-        Reset Tilt
-      </button>
-    </div>
+      </div>
+    </section>
 
   </main>
 
-  <!-- COLLAPSIBLE EXECUTIVE CONTACT SHEET (UAE, PAKISTAN, WHATSAPP, WECHAT, EMAIL, LINKEDIN) -->
-  <div id="contactDrawer" class="hidden w-full max-w-2xl bg-[#0c0e12]/95 backdrop-blur-xl border border-[#c79a3b]/30 rounded-2xl p-5 sm:p-6 shadow-2xl mt-4 mb-2 animate-fade-in">
-    <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[#ffd978]"></span>
-        <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">Direct Executive Channels</h4>
-      </div>
-      <button id="btnCloseDrawer" class="text-neutral-400 hover:text-white text-xs">
-        <i class="fa-solid fa-xmark text-sm"></i>
-      </button>
-    </div>
-
-    <!-- Contact Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+  <!-- MODAL: QR CODE TO SHARE MOBILE BUSINESS CARD -->
+  <div id="qrModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="w-full max-w-sm bg-[#111317] border border-[#c5a059]/40 rounded-3xl p-6 text-center relative luxury-shadow">
       
-      <!-- UAE Mobile -->
-      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-[#ffd978]/30 transition">
-        <div class="flex items-center gap-3">
-          <span class="text-base">🇦🇪</span>
-          <div>
-            <div class="text-[9px] uppercase tracking-wider text-neutral-400">UAE Mobile</div>
-            <div class="text-neutral-100 font-medium font-mono">+971 50 000 0000</div>
-          </div>
-        </div>
-        <button onclick="copyToClipboard('+971500000000', this)" class="text-neutral-400 hover:text-[#ffd978] p-1.5" title="Copy Number">
+      <!-- Close Button -->
+      <button onclick="closeQRModal()" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-neutral-800 text-neutral-400 hover:text-white flex items-center justify-center text-xs">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-xs font-bold tracking-[0.2em] text-[#c5a059] uppercase mb-1">
+        PLATINUM ENTERPRISES
+      </div>
+      <h3 class="text-lg font-bold text-white mb-4">
+        Scan to Connect
+      </h3>
+
+      <!-- QR Code Output -->
+      <div class="p-3 bg-white rounded-2xl mx-auto w-fit shadow-inner mb-4 flex items-center justify-center">
+        <div id="qrcodeBox"></div>
+      </div>
+
+      <p class="text-xs text-neutral-400 mb-4 px-2">
+        Point any smartphone camera to instantly access Usman Rao's digital card and save direct contacts.
+      </p>
+
+      <div class="flex items-center justify-center gap-2">
+        <button onclick="copyCurrentUrl()" class="px-4 py-2 rounded-xl bg-neutral-800 text-xs text-neutral-200 hover:text-white border border-white/10 transition flex items-center gap-1.5">
           <i class="fa-regular fa-copy"></i>
+          <span>Copy Page Link</span>
         </button>
-      </div>
-
-      <!-- Pakistan Mobile -->
-      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-[#ffd978]/30 transition">
-        <div class="flex items-center gap-3">
-          <span class="text-base">🇵🇰</span>
-          <div>
-            <div class="text-[9px] uppercase tracking-wider text-neutral-400">Pakistan Mobile</div>
-            <div class="text-neutral-100 font-medium font-mono">+92 300 000 0000</div>
-          </div>
-        </div>
-        <button onclick="copyToClipboard('+923000000000', this)" class="text-neutral-400 hover:text-[#ffd978] p-1.5" title="Copy Number">
-          <i class="fa-regular fa-copy"></i>
+        <button onclick="downloadVCard()" class="px-4 py-2 rounded-xl bg-[#c5a059] text-xs text-black font-bold hover:bg-[#d4af37] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-download"></i>
+          <span>Save vCard</span>
         </button>
-      </div>
-
-      <!-- WhatsApp Direct -->
-      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-emerald-500/30 transition">
-        <div class="flex items-center gap-3">
-          <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
-          <div>
-            <div class="text-[9px] uppercase tracking-wider text-neutral-400">WhatsApp</div>
-            <div class="text-neutral-100 font-medium font-mono">+92 300 000 0000</div>
-          </div>
-        </div>
-        <a href="https://wa.me/923000000000" target="_blank" class="text-neutral-400 hover:text-emerald-400 p-1.5" title="Open Chat">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-
-      <!-- WeChat ID -->
-      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-emerald-400/30 transition">
-        <div class="flex items-center gap-3">
-          <i class="fa-brands fa-weixin text-emerald-300 text-lg"></i>
-          <div>
-            <div class="text-[9px] uppercase tracking-wider text-neutral-400">WeChat ID</div>
-            <div class="text-neutral-100 font-medium">usman_rao</div>
-          </div>
-        </div>
-        <button onclick="copyToClipboard('usman_rao', this)" class="text-neutral-400 hover:text-emerald-300 p-1.5" title="Copy ID">
-          <i class="fa-regular fa-copy"></i>
-        </button>
-      </div>
-
-      <!-- Email Address -->
-      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-[#ffd978]/30 transition sm:col-span-2">
-        <div class="flex items-center gap-3 truncate">
-          <i class="fa-regular fa-envelope text-[#ffd978] text-base"></i>
-          <div class="truncate">
-            <div class="text-[9px] uppercase tracking-wider text-neutral-400">Executive Email</div>
-            <div class="text-neutral-100 font-medium truncate">usman.rao@gmail.com</div>
-          </div>
-        </div>
-        <button onclick="copyToClipboard('usman.rao@gmail.com', this)" class="text-neutral-400 hover:text-[#ffd978] p-1.5" title="Copy Email">
-          <i class="fa-regular fa-copy"></i>
-        </button>
-      </div>
-
-      <!-- LinkedIn Profile -->
-      <div class="flex items-center justify-between p-3 rounded-lg bg-neutral-950/70 border border-white/5 hover:border-sky-400/30 transition sm:col-span-2">
-        <div class="flex items-center gap-3 truncate">
-          <i class="fa-brands fa-linkedin-in text-sky-400 text-base"></i>
-          <div class="truncate">
-            <div class="text-[9px] uppercase tracking-wider text-neutral-400">LinkedIn Network</div>
-            <div class="text-neutral-100 font-medium truncate">linkedin.com/in/usman-yousuf-rao</div>
-          </div>
-        </div>
-        <a href="https://linkedin.com/in/usman-yousuf-rao" target="_blank" class="text-neutral-400 hover:text-sky-400 p-1.5" title="View Profile">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </a>
       </div>
 
     </div>
   </div>
 
-  <!-- Notification Toast -->
-  <div id="toast" class="fixed bottom-6 bg-neutral-900 border border-[#c79a3b] text-[#fcedba] px-4 py-2 rounded-lg text-xs shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
-    Copied to clipboard
+  <!-- MODAL: VENTURE DETAILS DIALOG -->
+  <div id="ventureModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="w-full max-w-md bg-[#111317] border border-[#c5a059]/30 rounded-3xl p-6 text-left relative luxury-shadow">
+      <button onclick="closeVentureModal()" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-neutral-800 text-neutral-400 hover:text-white flex items-center justify-center text-xs">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="ventureIconContainer" class="w-10 h-10 rounded-xl bg-[#c5a059]/15 text-[#fcedba] flex items-center justify-center text-lg mb-3">
+        <i id="ventureIcon" class="fa-solid fa-building"></i>
+      </div>
+
+      <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-wider mb-0.5">Venture Focus</div>
+      <h3 id="ventureTitle" class="text-lg font-bold text-white mb-2">Focus Area</h3>
+      <p id="ventureDescription" class="text-xs text-neutral-300 leading-relaxed mb-5">
+        Details
+      </p>
+
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
+        <button onclick="closeVentureModal()" class="px-4 py-2 rounded-xl bg-neutral-800 text-xs text-neutral-300 hover:text-white">
+          Close
+        </button>
+        <a href="https://wa.me/923001234567?text=Hello%20Usman,%20I%20would%20like%20to%20discuss%20a%20business%20opportunity" target="_blank" class="px-4 py-2 rounded-xl bg-[#c5a059] text-xs text-black font-bold hover:bg-[#d4af37] flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Discuss Opportunity</span>
+        </a>
+      </div>
+    </div>
   </div>
 
-  <!-- Footer Info -->
+  <!-- MODAL: COMPANY PROFILE BRIEF -->
+  <div id="companyProfileModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="w-full max-w-lg bg-[#111317] border border-[#c5a059]/30 rounded-3xl p-6 text-left relative luxury-shadow">
+      <button onclick="closeCompanyProfileModal()" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-neutral-800 text-neutral-400 hover:text-white flex items-center justify-center text-xs">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
 
+      <div class="text-xs font-bold text-[#c5a059] tracking-widest uppercase mb-1">Executive Summary</div>
+      <h3 class="text-lg font-bold text-white mb-3">Platinum Enterprises Overview</h3>
 
+      <div class="space-y-3 text-xs text-neutral-300 leading-relaxed mb-6 max-h-[60vh] overflow-y-auto pr-1">
+        <p>
+          <strong>Platinum Enterprises</strong> is a multi-sector investment and business development entity founded by Usman Rao, structured to bridge cross-border market expansions between Pakistan, the United Arab Emirates, and global supply networks.
+        </p>
+        <div class="p-3 rounded-xl bg-neutral-900 border border-white/5 space-y-1.5">
+          <div class="text-white font-semibold">Core Operational Verticals:</div>
+          <ul class="list-disc list-inside text-neutral-400 space-y-1">
+            <li><strong>Platinum Fitness:</strong> Commercial wellness hubs, personal training infrastructure, nutrition distribution.</li>
+            <li><strong>Digital Services:</strong> Cross-border digital enterprise systems, software integration, commerce automation.</li>
+            <li><strong>International Trade:</strong> Bilateral import/export pipelines between UAE & Pakistan.</li>
+            <li><strong>Emerging Sectors:</strong> Energy storage, automation, manufacturing, and industrial distribution.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
+        <button onclick="copyText('usman.rao@gmail.com', 'Inquiries Email')" class="text-neutral-400 hover:text-white flex items-center gap-1.5">
+          <i class="fa-regular fa-envelope"></i>
+          <span>Inquire via Email</span>
+        </button>
+        <button onclick="closeCompanyProfileModal()" class="px-4 py-2 rounded-xl bg-[#c5a059] text-black font-bold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-neutral-900/95 border border-[#c5a059] text-[#fcedba] px-4 py-2.5 rounded-xl text-xs shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+    <i class="fa-solid fa-check text-emerald-400"></i>
+    <span id="toastMsg">Copied</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="w-full border-t border-white/5 py-4 px-4 text-center text-[10px] text-neutral-500 font-mono">
+    © Platinum Enterprises  • All Rights Reserved 2026.
+  </footer>
+
+  <!-- LOGIC SCRIPT -->
   <script>
-    // State
-    let isFlipped = false;
-    const stageContainer = document.getElementById('stageContainer');
-    const cardObject = document.getElementById('cardObject');
-    const btnFlipCard = document.getElementById('btnFlipCard');
-    const btnResetAngle = document.getElementById('btnResetAngle');
-    const cardSideIndicator = document.getElementById('cardSideIndicator');
-    const sideText = document.getElementById('sideText');
-    const glares = document.querySelectorAll('.light-glare');
+    // Tab switching controller (Card vs Website)
+    function switchView(viewName) {
+      const cardView = document.getElementById('cardView');
+      const landingView = document.getElementById('landingView');
 
-    // Flip Toggle Function
-    function toggleCardFlip() {
-      isFlipped = !isFlipped;
-      if (isFlipped) {
-        cardObject.classList.add('card-flipped');
-        sideText.textContent = "DIGITAL CONTACTS VIEW";
-      } else {
-        cardObject.classList.remove('card-flipped');
-        sideText.textContent = "FRONT VIEW";
-      }
-    }
+      const tabCardBtn = document.getElementById('tabCardBtn');
+      const tabWebBtn = document.getElementById('tabWebBtn');
 
-    // 3D Mouse Parallax & Dynamic Light Sheen
-    function handleMouseMove(e) {
-      const rect = stageContainer.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      // Hide all
+      cardView.classList.add('hidden');
+      landingView.classList.add('hidden');
 
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      // Subtle tilt angles (max +/- 12 deg)
-      const rotateX = ((y - centerY) / centerY) * -12;
-      const rotateY = ((x - centerX) / centerX) * 14;
-
-      const pctX = (x / rect.width) * 100;
-      const pctY = (y / rect.height) * 100;
-
-      glares.forEach(glare => {
-        glare.style.setProperty('--mouse-x', `${pctX}%`);
-        glare.style.setProperty('--mouse-y', `${pctY}%`);
+      // Reset button styles
+      [tabCardBtn, tabWebBtn].forEach(btn => {
+        if (btn) {
+          btn.className = "px-4 py-1.5 rounded-full transition-all text-neutral-400 hover:text-white flex items-center gap-1.5";
+        }
       });
 
-      if (isFlipped) {
-        cardObject.style.transform = `rotateY(${180 + rotateY}deg) rotateX(${rotateX}deg)`;
+      const activeClasses = "px-4 py-1.5 rounded-full transition-all text-white bg-gradient-to-r from-[#c5a059] to-[#997732] shadow-sm font-semibold flex items-center gap-1.5";
+
+      if (viewName === 'card') {
+        cardView.classList.remove('hidden');
+        tabCardBtn.className = activeClasses;
+      } else if (viewName === 'landing') {
+        landingView.classList.remove('hidden');
+        tabWebBtn.className = activeClasses;
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 3D Flip Handler for Profile Card Only
+    let isHeaderFlipped = false;
+    function toggleHeaderFlip() {
+      const profileCard = document.getElementById('profileFlipCard');
+      isHeaderFlipped = !isHeaderFlipped;
+      
+      if (isHeaderFlipped) {
+        profileCard.classList.add('flipped');
       } else {
-        cardObject.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+        profileCard.classList.remove('flipped');
       }
     }
 
-    function resetCardTilt() {
-      if (isFlipped) {
-        cardObject.style.transform = `rotateY(180deg)`;
-      } else {
-        cardObject.style.transform = `rotateY(0deg)`;
+    // Venture detail data modal
+    const ventureData = {
+      fitness: {
+        title: "Fitness & Wellness",
+        icon: "fa-solid fa-dumbbell",
+        desc: "Platinum Fitness operates premium athletic facilities, specialized conditioning centers, and health product distribution networks delivering high-standard physical conditioning solutions across key regions."
+      },
+      digital: {
+        title: "Digital Services",
+        icon: "fa-solid fa-desktop",
+        desc: "Specialized in scalable digital infrastructure, business automation platforms, enterprise commerce solutions, and digital venture scaling across emerging digital corridors."
+      },
+      trade: {
+        title: "International Trade",
+        icon: "fa-solid fa-earth-americas",
+        desc: "Strategic merchant corridors connecting Pakistan with UAE free zones and global manufacturing markets, focusing on certified commercial goods, logistics acceleration, and trade compliance."
+      },
+      partnerships: {
+        title: "Strategic Partnerships",
+        icon: "fa-solid fa-handshake-simple",
+        desc: "Fostering long-term capital alliances, joint-venture corporate models, and regional licensing contracts with high-growth partners seeking footprint expansion in UAE and Pakistan."
+      }
+    };
+
+    function showInterestDetail(type) {
+      const data = ventureData[type];
+      if (!data) return;
+
+      document.getElementById('ventureTitle').textContent = data.title;
+      document.getElementById('ventureIcon').className = data.icon;
+      document.getElementById('ventureDescription').textContent = data.desc;
+
+      const modal = document.getElementById('ventureModal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeVentureModal() {
+      const modal = document.getElementById('ventureModal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function openCompanyProfileModal() {
+      const modal = document.getElementById('companyProfileModal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeCompanyProfileModal() {
+      const modal = document.getElementById('companyProfileModal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    // QR Code Generation Modal
+    let qrInitialized = false;
+    function openQRModal() {
+      const modal = document.getElementById('qrModal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+
+      if (!qrInitialized) {
+        const qrContainer = document.getElementById('qrcodeBox');
+        qrContainer.innerHTML = '';
+        new QRCode(qrContainer, {
+          text: window.location.href,
+          width: 170,
+          height: 170,
+          colorDark: "#08090b",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+        qrInitialized = true;
       }
     }
 
-    // Clipboard Copy Helper using document.execCommand
-    function copyToClipboard(text, element) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast(`Copied WeChat ID: ${text}`);
-      } catch (err) {
-        console.error('Copy failed');
-      }
-      document.body.removeChild(tempInput);
+    function closeQRModal() {
+      const modal = document.getElementById('qrModal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.style.opacity = '1';
-      setTimeout(() => {
-        toast.style.opacity = '0';
-      }, 2400);
-    }
-
-    // Download complete executive vCard file
+    // Executive vCard File Generation (.vcf)
     function downloadVCard() {
-      const vcardData = [
+      const vcard = [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        "FN:Usman Yousuf Rao",
+        "FN:Usman Rao",
+        "N:Rao;Usman;;;",
         "ORG:Platinum Enterprises",
-        "TITLE:Executive",
-        "TEL;TYPE=UAE,WORK:+971501234567",
-        "TEL;TYPE=PAKISTAN,CELL:+923001234567",
-        "EMAIL;TYPE=INTERNET:usman.rao@gmail.com",
-        "X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/usmanrao",
+        "TITLE:Founder & CEO",
+        "TEL;TYPE=CELL,VOICE,PAKISTAN:+923001234567",
+        "TEL;TYPE=WORK,VOICE,UAE:+971501234567",
+        "EMAIL;TYPE=INTERNET,PREF:usman.rao@gmail.com",
+        "URL;TYPE=WORK:https://platinumenterprises.com",
+        "X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/usman-rao-",
         "X-SOCIALPROFILE;TYPE=wechat:usmanrao",
-        "NOTE:WhatsApp: +92 300 123 4567",
+        "NOTE:Entrepreneur · Business Owner · Private Investor\\nWhatsApp: +92 300 123 4567",
         "END:VCARD"
       ].join("\r\n");
 
-      const blob = new Blob([vcardData], { type: "text/vcard;charset=utf-8" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.setAttribute("download", "Usman_Yousuf_Rao_Platinum_Enterprises.vcf");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast("Downloading Executive Contact File (.vcf)...");
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.setAttribute("href", url);
+      anchor.setAttribute("download", "Usman_Rao_Platinum_Enterprises.vcf");
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+
+      showToast("vCard contact file downloaded");
     }
 
-    // Event Listeners
-    stageContainer.addEventListener('mousemove', handleMouseMove);
-    stageContainer.addEventListener('mouseleave', resetCardTilt);
-    stageContainer.addEventListener('click', toggleCardFlip);
-    btnFlipCard.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleCardFlip();
-    });
-    btnResetAngle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      resetCardTilt();
-    });
-
-    // Keyboard Spacebar to flip
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') {
-        e.preventDefault();
-        toggleCardFlip();
+    // Clipboard copy with fallback support
+    function copyText(content, label) {
+      const textArea = document.createElement("textarea");
+      textArea.value = content;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${label}: ${content}`);
+      } catch (err) {
+        console.error('Failed to copy', err);
       }
+      document.body.removeChild(textArea);
+    }
+
+    function copyCurrentUrl() {
+      copyText(window.location.href, "Page Link");
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = text;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    // Modal background click dismissal
+    [document.getElementById('qrModal'), document.getElementById('ventureModal'), document.getElementById('companyProfileModal')].forEach(m => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) {
+          m.classList.add('opacity-0', 'pointer-events-none');
+        }
+      });
     });
-
-    // Touch device support for swipe flip
-    let touchStartX = 0;
-    stageContainer.addEventListener('touchstart', (e) => {
-      touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-
-    stageContainer.addEventListener('touchend', (e) => {
-      const touchEndX = e.changedTouches[0].clientX;
-      if (Math.abs(touchEndX - touchStartX) > 40) {
-        toggleCardFlip();
-      }
-    }, { passive: true });
   </script>
 </body>
 </html>
